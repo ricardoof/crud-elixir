@@ -86,6 +86,7 @@ defmodule CrudWeb do
       import Phoenix.HTML
       # Core UI components
       import CrudWeb.CoreComponents
+      import Phoenix.Component
 
       # Common modules used in templates
       alias Phoenix.LiveView.JS
