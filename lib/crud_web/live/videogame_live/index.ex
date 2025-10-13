@@ -54,55 +54,57 @@ defmodule CrudWeb.VideogameLive.Index do
   def render(assigns) do
     ~H"""
     <Layouts.app flash={@flash}>
-      <h1 class="text-3xl font-bold">Meus Videogames</h1>
-      <div class="mt-6">
-        <.button phx-click="new_game" id="new-game-btn">
-          Adicionar Novo Videogame
-        </.button>
-      </div>
+      <div class="flex flex-col items-center justify-center p-6">
+        <h1 class="text-3xl font-bold">Meus Videogames</h1>
+        <div class="p-4">
+          <.button phx-click="new_game" id="new-game-btn">
+            Adicionar Novo Videogame
+          </.button>
+        </div>
 
-      <%= if @show_form do %>
-        <.live_component
-          module={CrudWeb.VideogameLive.FormComponent}
-          id="videogame-form-component"
-          title={if(@action == :new, do: "Novo Videogame", else: "Editar Videogame")}
-          action={@action}
-          videogame={@videogame}
-        />
-      <% end %>
+        <%= if @show_form do %>
+          <.live_component
+            module={CrudWeb.VideogameLive.FormComponent}
+            id="videogame-form-component"
+            title={if(@action == :new, do: "Novo Videogame", else: "Editar Videogame")}
+            action={@action}
+            videogame={@videogame}
+          />
+        <% end %>
 
-      <table class="mt-4 w-full text-left">
-        <thead>
-          <tr>
-            <th class="p-2 border-b">Nome</th>
-            <th class="p-2 border-b">Plataformas</th>
-            <th class="p-2 border-b">Ações</th>
-          </tr>
-        </thead>
-        <tbody id="videogames" phx-update="stream">
-          <%= for {id, game} <- @streams.videogames do %>
-            <tr id={id}>
-              <td class="p-2 border-b">{game.nome}</td>
-              <td class="p-2 border-b">{game.plataformas}</td>
-              <td class="p-2 border-b space-x-2">
-                <.link href={~p"/videogames/#{game.id}"}>Ver</.link>
-                <.button phx-click="edit_game" phx-value-id={game.id} id={"edit-game-#{game.id}"}>
-                  Editar
-                </.button>
-                <.button
-                  type="button"
-                  class="bg-red-500 hover:bg-red-600"
-                  phx-click="delete_game"
-                  phx-value-id={game.id}
-                  data-confirm="Tem certeza que quer apagar este jogo?"
-                >
-                  Apagar
-                </.button>
-              </td>
+        <table class="mt-4 w-full text-left">
+          <thead>
+            <tr>
+              <th class="p-2 border-b">Nome</th>
+              <th class="p-2 border-b">Plataformas</th>
+              <th class="p-2 border-b">Ações</th>
             </tr>
-          <% end %>
-        </tbody>
-      </table>
+          </thead>
+          <tbody id="videogames" phx-update="stream">
+            <%= for {id, game} <- @streams.videogames do %>
+              <tr id={id}>
+                <td class="p-2 border-b">{game.nome}</td>
+                <td class="p-2 border-b">{game.plataformas}</td>
+                <td class="p-2 border-b space-x-2">
+                  <.link href={~p"/videogames/#{game.id}"}>Ver</.link>
+                  <.button phx-click="edit_game" phx-value-id={game.id} id={"edit-game-#{game.id}"}>
+                    Editar
+                  </.button>
+                  <.button
+                    type="button"
+                    class="bg-red-500 hover:bg-red-600"
+                    phx-click="delete_game"
+                    phx-value-id={game.id}
+                    data-confirm="Tem certeza que quer apagar este jogo?"
+                  >
+                    Apagar
+                  </.button>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
     </Layouts.app>
     """
   end

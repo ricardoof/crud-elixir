@@ -38,10 +38,9 @@ defmodule CrudWeb.VideogameLive.FormComponent do
 @impl true
 def render(assigns) do
   ~H"""
-  <div>
+  <div class= "flex flex-col items-center justify-center p-6 border rounded-lg">
     <h2 class="text-2xl font-bold"><%= @title %></h2>
 
-    <%!-- Formulário usando o form assign e <.input> corretamente --%>
     <.form
       for={@form}
       id="videogame-form"
