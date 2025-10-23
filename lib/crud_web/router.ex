@@ -18,10 +18,6 @@ defmodule CrudWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
-    live "/tarefas", TarefaLive.Index, :index
-    live "/tarefas/new", TarefaLive.Form, :new
-    live "/tarefas/:id", TarefaLive.Show, :show
-    live "/tarefas/:id/edit", TarefaLive.Form, :edit
     live "/videogames", VideogameLive.Index, :index
     live "/videogames/:id", VideogameLive.Show, :show
   end
