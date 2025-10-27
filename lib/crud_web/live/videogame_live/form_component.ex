@@ -66,15 +66,14 @@ end
   defp save_videogame(socket, :edit, params) do
     case Games.update_videogame(socket.assigns.videogame, params) do
       {:ok, vg} -> send(self(), {:saved, vg}); {:noreply, socket}
-      {:error, %Ecto.Changeset{} = changeset} -> {:noreply, assign(socket, :changeset, changeset)}
+      {:error, %Ecto.Changeset{} = changeset} -> {:noreply, assign(socket, changeset: changeset, form: to_form(changeset))}
     end
   end
 
   defp save_videogame(socket, :new, params) do
-    # A CORREÇÃO ESTÁ AQUI 👇 (removi o espaço)
     case Games.create_videogame(params) do
       {:ok, vg} -> send(self(), {:saved, vg}); {:noreply, socket}
-      {:error, %Ecto.Changeset{} = changeset} -> {:noreply, assign(socket, :changeset, changeset)}
+      {:error, %Ecto.Changeset{} = changeset} -> {:noreply, assign(socket, changeset: changeset, form: to_form(changeset))}
     end
   end
 end

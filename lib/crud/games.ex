@@ -14,7 +14,6 @@ defmodule Crud.Games do
     Repo.all(Videogame)
   end
 
-  # Adicionaremos as funções create, update e delete aqui depois.
   @doc "Busca um videogame pelo ID."
   def get_videogame!(id), do: Repo.get!(Videogame, id)
 
